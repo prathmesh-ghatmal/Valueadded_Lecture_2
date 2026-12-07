@@ -1,7 +1,12 @@
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel
 
 app = FastAPI()
+
+app.add_middleware(CORSMiddleware,allow_origins=["*"],allow_headers=["*"],allow_methods=["*"])
+
 class CalculatorInput(BaseModel):
     num1:int
     num2:int
@@ -26,9 +31,12 @@ def mul(data:CalculatorInput):
 
 @app.post("/div")
 def div(data:CalculatorInput):
-    try: 
-        return{
-            "result":data.num1//data.num2
+    try:
+        return {
+            "result": data.num1 // data.num2
         }
+
     except ZeroDivisionError:
-        print("Cannot Divide by zero")
+        return {
+            "error": "Cannot divide by zero"
+        }
