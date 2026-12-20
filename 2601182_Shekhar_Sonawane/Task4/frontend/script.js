@@ -11,7 +11,7 @@ async function calculate(operation) {
         return;
     }
 
-    try {
+    try {//& "$env:LOCALAPPDATA\Python\pythoncore-3.14-64\python.exe" -m uvicorn main:app --reload
         const response = await fetch(
             `http://127.0.0.1:8000/${operation}`,
             {
