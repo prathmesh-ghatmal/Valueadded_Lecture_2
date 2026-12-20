@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator">
+        <h1>Calculator</h1>
+
+        <input type="number" id="num1" placeholder="Enter first number">
+        <input type="number" id="num2" placeholder="Enter second number">
+
+        <div class="buttons">
+            <button onclick="add()">Add (+)</button>
+            <button onclick="sub()">Subtract (-)</button>
+            <button onclick="mul()">Multiply (*)</button>
+            <button onclick="div()">Divide (/)</button>
+            <button onclick="mod()">Modulus (%)</button>
+            <button onclick="fdiv()">Floor Division (//)</button>
+            <button onclick="pow()">Power (**)</button>
+            <button onclick="equal()">Equal (==)</button>
+        </div>
+
+        <h3 id="display">Result will appear here</h3>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
